@@ -415,21 +415,81 @@
     ctx.restore();
   }
 
+  function drawBike(v) {
+    const sx=car.x-cameraX, sy=car.y;
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(car.angle);
+    ctx.strokeStyle='#282f30';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-33,18);ctx.lineTo(-9,-2);ctx.lineTo(31,18);ctx.lineTo(5,4);ctx.lineTo(-33,18);ctx.stroke();
+    ctx.fillStyle=v.color;ctx.beginPath();ctx.moveTo(-13,-4);ctx.lineTo(3,-16);ctx.lineTo(19,-10);ctx.lineTo(12,-1);ctx.lineTo(-8,2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#303a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(20,-8);ctx.lineTo(29,-18);ctx.lineTo(39,-17);ctx.moveTo(-12,-4);ctx.lineTo(-23,-17);ctx.lineTo(-34,-17);ctx.stroke();
+    ctx.strokeStyle='#253033';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-4,-10);ctx.lineTo(4,-26);ctx.lineTo(17,-26);ctx.stroke();
+    ctx.fillStyle='#293a40';ctx.beginPath();ctx.arc(19,-31,8,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#d6d9d2';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(4,-24);ctx.lineTo(13,-13);ctx.lineTo(22,-8);ctx.stroke();
+    drawWheel(-34,18,v.radius);drawWheel(34,18,v.radius);
+    ctx.restore();
+  }
+
+  function drawQuad(v) {
+    const sx=car.x-cameraX, sy=car.y;
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(car.angle);
+    drawWheel(-34,18,v.radius);drawWheel(34,18,v.radius);
+    ctx.fillStyle=v.color;ctx.strokeStyle='#293133';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-42,1);ctx.lineTo(-35,-13);ctx.lineTo(-17,-18);ctx.lineTo(-8,-27);ctx.lineTo(17,-25);ctx.lineTo(29,-14);ctx.lineTo(42,-10);ctx.lineTo(44,2);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle=v.roof;ctx.fillRect(-12,-24,27,6);
+    ctx.strokeStyle='#313b3d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(18,-21);ctx.lineTo(28,-34);ctx.lineTo(38,-34);ctx.stroke();
+    ctx.fillStyle='#31383a';ctx.beginPath();ctx.arc(0,-31,7,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+
   function drawVehicle() {
     const v=currentVehicle();
-    const sx=car.x-cameraX;
-    const sy=car.y;
+    if(vehicleIndex===3){drawBike(v);return;}
+    if(vehicleIndex===8){drawQuad(v);return;}
+    const sx=car.x-cameraX, sy=car.y;
+    const isMonster=vehicleIndex===2;
+    const isHeavy=vehicleIndex===7;
+    const isBuggy=vehicleIndex===4;
+    const isRally=vehicleIndex===9;
+    const isSuv=vehicleIndex===5;
+    const wheelX=isHeavy?42:34;
     ctx.save();ctx.translate(sx,sy);ctx.rotate(car.angle);
-    const rearX=-34,frontX=34,wheelY=18;
+    const rearX=-wheelX,frontX=wheelX,wheelY=18;
     ctx.strokeStyle='#373b3a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(rearX,wheelY-8);ctx.lineTo(rearX,wheelY);ctx.moveTo(frontX,wheelY-8);ctx.lineTo(frontX,wheelY);ctx.stroke();
+
     ctx.fillStyle=v.color;ctx.strokeStyle='#242b2b';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(-48,3);ctx.lineTo(-43,-17);ctx.lineTo(-25,-25);ctx.lineTo(-10,-43);ctx.lineTo(20,-42);ctx.lineTo(36,-23);ctx.lineTo(48,-17);ctx.lineTo(49,3);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle=v.roof;ctx.beginPath();ctx.moveTo(-16,-39);ctx.lineTo(-7,-51);ctx.lineTo(17,-49);ctx.lineTo(29,-25);ctx.lineTo(-22,-25);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#263b42';ctx.beginPath();ctx.moveTo(-8,-46);ctx.lineTo(-1,-48);ctx.lineTo(-1,-28);ctx.lineTo(-22,-28);ctx.closePath();ctx.fill();
+    ctx.beginPath();
+    if(isHeavy){
+      ctx.moveTo(-64,3);ctx.lineTo(-64,-23);ctx.lineTo(-35,-25);ctx.lineTo(-21,-46);ctx.lineTo(18,-46);ctx.lineTo(34,-22);ctx.lineTo(57,-18);ctx.lineTo(60,3);
+    }else if(isBuggy){
+      ctx.moveTo(-48,3);ctx.lineTo(-43,-13);ctx.lineTo(-17,-24);ctx.lineTo(16,-28);ctx.lineTo(40,-14);ctx.lineTo(49,-9);ctx.lineTo(48,3);
+    }else if(isRally){
+      ctx.moveTo(-49,3);ctx.lineTo(-45,-13);ctx.lineTo(-25,-22);ctx.lineTo(-9,-35);ctx.lineTo(23,-33);ctx.lineTo(39,-17);ctx.lineTo(50,-12);ctx.lineTo(48,3);
+    }else if(isSuv){
+      ctx.moveTo(-53,3);ctx.lineTo(-49,-19);ctx.lineTo(-28,-29);ctx.lineTo(-18,-44);ctx.lineTo(22,-44);ctx.lineTo(39,-26);ctx.lineTo(52,-18);ctx.lineTo(53,3);
+    }else{
+      ctx.moveTo(-49,3);ctx.lineTo(-44,-17);ctx.lineTo(-25,-25);ctx.lineTo(-10,-43);ctx.lineTo(20,-42);ctx.lineTo(36,-23);ctx.lineTo(48,-17);ctx.lineTo(49,3);
+    }
+    ctx.closePath();ctx.fill();ctx.stroke();
+
+    ctx.fillStyle=v.roof;
+    ctx.beginPath();
+    if(isHeavy){
+      ctx.moveTo(-18,-43);ctx.lineTo(-12,-55);ctx.lineTo(17,-55);ctx.lineTo(28,-25);ctx.lineTo(-24,-25);ctx.closePath();
+    }else if(isBuggy){
+      ctx.moveTo(-13,-25);ctx.lineTo(-4,-43);ctx.lineTo(17,-41);ctx.lineTo(29,-20);ctx.lineTo(-18,-20);ctx.closePath();
+    }else if(isRally){
+      ctx.moveTo(-10,-33);ctx.lineTo(-3,-42);ctx.lineTo(16,-40);ctx.lineTo(27,-22);ctx.lineTo(-20,-22);ctx.closePath();
+    }else{
+      ctx.moveTo(-16,-39);ctx.lineTo(-7,-51);ctx.lineTo(17,-49);ctx.lineTo(29,-25);ctx.lineTo(-22,-25);ctx.closePath();
+    }
+    ctx.fill();ctx.stroke();
+
+    ctx.fillStyle='#263b42';
+    ctx.beginPath();ctx.moveTo(-8,-46);ctx.lineTo(-1,-48);ctx.lineTo(-1,-28);ctx.lineTo(-22,-28);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.moveTo(3,-47);ctx.lineTo(15,-46);ctx.lineTo(24,-28);ctx.lineTo(3,-28);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#f4d99d';ctx.fillRect(39,-13,8,5);
-    ctx.fillStyle='#4c5556';ctx.fillRect(-47,-12,7,12);
-    ctx.strokeStyle='#e0b77b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,5);ctx.lineTo(46,5);ctx.stroke();
+    ctx.fillStyle='#f4d99d';ctx.fillRect(isHeavy?49:-47,-13,isHeavy?7:8,5);
+    ctx.fillStyle='#4c5556';ctx.fillRect(isHeavy?-60:-47,-12,7,12);
+    ctx.strokeStyle='#e0b77b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(isHeavy?-60:-45,5);ctx.lineTo(isHeavy?58:46,5);ctx.stroke();
     drawWheel(rearX,wheelY,v.radius);drawWheel(frontX,wheelY,v.radius);
     ctx.restore();
   }
