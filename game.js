@@ -110,6 +110,12 @@
   }
 
   function restartRun() {
+    if (runCoins > 0) {
+      totalCoins += runCoins;
+      runCoins = 0;
+      save();
+    }
+    collected = new Set();
     resetCar();
     lastTime = performance.now();
   }
@@ -132,6 +138,7 @@
       }
       totalCoins -= spec.cost;
       unlocked.push(index);
+      applyVehicleOptions();
       showToast(spec.name + ' unlocked!');
     }
     vehicleIndex = index;
@@ -348,9 +355,11 @@
       const penetration=w.y+wheelRadius-terrainHeight(w.x);
       if(penetration>0){
         touching++;
-        car.vy -= Math.min(8,penetration*.16)*step/v.mass;
+        car.vy -= Math.min(9,penetration*.22)*step/v.mass;
+        car.vy -= car.vy*.13*step;
         car.av -= penetration*point.x*.000012*step/v.mass;
-        if(car.vy>1.2) car.vy=1.2;
+        car.av *= Math.pow(.985,step);
+        car.vy = Math.max(-8, Math.min(1.2, car.vy));
       }
     }
     car.grounded=touching>0;
