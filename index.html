@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="TERRAINX: OFFROAD EXPEDITION — a realistic 2D off-road driving game.">
+  <title>TERRAINX — OFFROAD EXPEDITION</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="TERRAINX home">
+        <span class="brand-mark">TX</span>
+        <span class="brand-copy"><strong>TERRAIN<span>X</span></strong><small>OFFROAD EXPEDITION</small></span>
+      </a>
+      <div class="topbar-status"><span class="status-dot"></span> OFFLINE-READY BUILD</div>
+    </header>
+
+    <section class="game-heading">
+      <div>
+        <p class="eyebrow">ADVENTURE BEGINS WHERE THE ROAD ENDS</p>
+        <h1>CONQUER THE <span>TERRAIN.</span></h1>
+        <p class="subtitle">Drive farther. Master every surface. Build your expedition.</p>
+      </div>
+      <div class="game-version">EARLY ACCESS <b>v0.1</b></div>
+    </section>
+
+    <section class="control-panel" aria-label="Game selection">
+      <label class="select-field">
+        <span>ENVIRONMENT</span>
+        <select id="roadSelect" aria-label="Choose environment">
+          <option value="0">01 · GREEN HILLS</option>
+          <option value="1">02 · THAR DESERT</option>
+          <option value="2">03 · ROCKY MOUNTAINS</option>
+          <option value="3">04 · SNOW PEAKS</option>
+          <option value="4">05 · FOREST TRAILS</option>
+          <option value="5">06 · GRAND CANYON</option>
+          <option value="6">07 · VOLCANIC VALLEY</option>
+        </select>
+      </label>
+      <label class="select-field vehicle-field">
+        <span>VEHICLE GARAGE</span>
+        <select id="vehicleSelect" aria-label="Choose vehicle">
+          <option value="0">01 · OFF-ROAD PICKUP — OWNED</option>
+          <option value="1">02 · 4×4 JEEP — 500 COINS</option>
+          <option value="2">03 · MONSTER TRUCK — 1,200 COINS</option>
+          <option value="3">04 · DIRT BIKE — 700 COINS</option>
+          <option value="4">05 · RALLY BUGGY — 1,000 COINS</option>
+          <option value="5">06 · OFF-ROAD SUV — 1,500 COINS</option>
+          <option value="6">07 · TROPHY TRUCK — 2,000 COINS</option>
+          <option value="7">08 · HEAVY TRUCK — 2,500 COINS</option>
+          <option value="8">09 · QUAD BIKE — 900 COINS</option>
+          <option value="9">10 · RALLY CAR — 1,800 COINS</option>
+        </select>
+      </label>
+      <button id="restartButton" class="restart-button" type="button" title="Restart run">↻ <span>RESTART</span></button>
+    </section>
+
+    <section class="game-frame" aria-label="TERRAINX game">
+      <div class="hud">
+        <div class="hud-card"><span>DISTANCE</span><strong id="distanceValue">0 <small>m</small></strong></div>
+        <div class="hud-card"><span>COINS</span><strong id="coinValue">0</strong></div>
+        <div class="hud-card fuel-card"><span>FUEL</span><div class="fuel-track"><i id="fuelBar"></i></div></div>
+        <div class="hud-card"><span>BEST</span><strong id="bestValue">0 <small>m</small></strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="2D off-road driving game. Use arrow keys or the on-screen pedals to drive."></canvas>
+        <div id="messageOverlay" class="message-overlay" hidden>
+          <div class="message-card">
+            <p class="eyebrow">EXPEDITION PAUSED</p>
+            <h2>OUT OF FUEL</h2>
+            <p>Your run has ended. Refuel and try a new route.</p>
+            <button id="retryButton" class="primary-button" type="button">START AGAIN</button>
+          </div>
+        </div>
+        <div class="canvas-caption"><span id="roadNameLabel">GREEN HILLS</span><span>2D PHYSICS DRIVE</span></div>
+      </div>
+      <div class="mobile-controls" aria-label="Driving controls">
+        <button class="pedal brake" data-control="brake" type="button"><span>◀</span><b>BRAKE</b></button>
+        <div class="control-hint">HOLD TO DRIVE</div>
+        <button class="pedal accelerate" data-control="accelerate" type="button"><span>▶</span><b>ACCELERATE</b></button>
+      </div>
+    </section>
+
+    <section class="bottom-info">
+      <div class="how-to">
+        <span class="info-icon">⌨</span>
+        <div><strong>HOW TO DRIVE</strong><p>Keyboard: <kbd>→</kbd> accelerate <kbd>←</kbd> brake · Touch: hold the pedals</p></div>
+      </div>
+      <div class="save-info"><span class="save-dot"></span> Progress saves on this device</div>
+    </section>
+    <footer><span>© TERRAINX OFFROAD EXPEDITION</span><span>BUILT FOR THE OPEN ROAD</span></footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
