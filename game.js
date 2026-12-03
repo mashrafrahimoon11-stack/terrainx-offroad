@@ -113,8 +113,8 @@
     if (runCoins > 0) {
       totalCoins += runCoins;
       runCoins = 0;
-      save();
     }
+    save();
     collected = new Set();
     resetCar();
     lastTime = performance.now();
@@ -376,7 +376,10 @@
     car.angle=Math.max(-.85,Math.min(.85,car.angle));
     if(car.y>H+180){fuel=0;}
     distance=Math.max(distance,(car.x-90)/10);
-    if(distance>bestDistance){bestDistance=Math.floor(distance);save();}
+    if(distance>bestDistance){
+      bestDistance=Math.floor(distance);
+      if(bestDistance % 10 === 0) save();
+    }
 
     collectPickups();
     if(fuel<=0){
@@ -524,6 +527,11 @@
   }
 
   function selectRoad(index) {
+    if (runCoins > 0) {
+      totalCoins += runCoins;
+      runCoins = 0;
+      save();
+    }
     roadIndex=index;
     roadNameLabel.textContent=roads[index].name;
     collected=new Set();
@@ -545,6 +553,7 @@
     if(event.key==='ArrowLeft'||event.key==='ArrowDown'||event.key.toLowerCase()==='a') input.brake=false;
   });
   window.addEventListener('blur',()=>{input.accelerate=false;input.brake=false;});
+  window.addEventListener('pagehide',save);
 
   document.querySelectorAll('[data-control]').forEach(button=>{
     const control=button.dataset.control;
