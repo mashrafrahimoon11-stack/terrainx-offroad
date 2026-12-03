@@ -1,0 +1,19 @@
+{
+  "name": "TERRAINX: OFFROAD EXPEDITION",
+  "short_name": "TERRAINX",
+  "description": "A realistic 2D off-road driving game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0d1419",
+  "theme_color": "#101820",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
