@@ -58,6 +58,10 @@ Then open `http://localhost:8000`.
 - Left Arrow / Down Arrow / A: brake
 - On mobile: press and hold the on-screen pedals
 
+## Cloudflare deployment
+
+The repository includes `wrangler.jsonc` for Cloudflare Workers Builds. It serves the static game files from the repository root with no build step. In Cloudflare, use repository `mashrafrahimoon11-stack/terrainx-offroad`, production branch `main`, leave the optional build command blank, and retain the default deploy command (`npx wrangler deploy`). The Cloudflare Worker name must remain `terrainx-offroad` to match `wrangler.jsonc`.
+
 ## Offline support
 
 The service worker caches the app shell (HTML, CSS, JavaScript, manifest and icon). The game stores local coins, vehicle unlocks and the best distance in the browser's local storage. The first visit requires an internet connection to load the app from its host; after the app shell has been cached, it can run offline on that device.
